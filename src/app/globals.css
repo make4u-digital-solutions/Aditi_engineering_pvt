@@ -6,8 +6,8 @@ main{min-height:80vh}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer;color:inherit;background:none;border:none;font:inherit}
 header{background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid #e7ecf1}
-.bar,.brand,nav,nav>div,footer .wrap,.cta,.more,.label{display:flex;align-items:center}
-.bar,footer .wrap{justify-content:space-between;height:86px}
+.bar,.brand,nav,nav>div,footer .copyright,.cta,.more,.label{display:flex;align-items:center}
+.bar,footer .copyright{justify-content:space-between;height:86px}
 .brand{gap:10px;font-size:29px;font-weight:900;letter-spacing:2px;line-height:1}
 .brand small{display:block;font-size:12px;letter-spacing:.3px;margin-top:5px}
 nav{gap:clamp(20px,3vw,48px);font-size:15px;font-weight:600}
@@ -73,6 +73,6 @@ aside{position:static;box-shadow:none;width:100%}
 .hero h1{font-size:clamp(30px,7.6vw,48px)}
 .hero p,p{font-size:16px}
 .label{font-size:10px;letter-spacing:1.4px}
-footer .wrap{flex-direction:column;justify-content:center;gap:10px;font-size:12px}
+footer .copyright{flex-direction:column;justify-content:center;gap:10px;font-size:12px}
 article.wrap,.intro{padding:40px 0}
 }

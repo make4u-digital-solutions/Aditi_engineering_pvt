@@ -1,6 +1,6 @@
 import "./globals.css";
 import Header from "./header";
-import Link from "next/link";
+import Footer from "./footer";
 
 export const metadata = {
  title:{default:"Aditi Engineering Pvt. Limited",template:"%s | Aditi Engineering"},
@@ -10,6 +10,6 @@ export const metadata = {
 
 export default function Layout({children}){
  return <html lang="en"><body><Header/><main>{children}</main>
- <footer><div className="wrap">© 2026 Aditi Engineering Pvt. Limited <Link href="/contact">Project enquiries →</Link></div></footer>
+ <Footer/>
  </body></html>
 }

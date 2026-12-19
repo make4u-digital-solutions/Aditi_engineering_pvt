@@ -58,15 +58,15 @@ export default function Header(){
          if(e.pointerType==="mouse" && window.matchMedia("(min-width:851px)").matches) setDrop(false);
        }}
        onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setDrop(false)}}>
-       <Link className={styles.desktop} href="/services" onClick={close} aria-current={path===url?"page":undefined}>Services</Link>
        <button className={styles.toggle} ref={toggle} aria-label="Services" aria-expanded={drop}
-         aria-controls="service-options" onClick={()=>setDrop(!drop)}>
+         aria-controls="service-options" data-active={path.startsWith("/services/")}
+         onClick={e=>setDrop(e.detail>0 && window.matchMedia("(min-width:851px) and (hover:hover)").matches ? true : !drop)}>
          <b>Services</b><ChevronDown size={16} aria-hidden="true"/>
        </button>
        <div id="service-options" hidden={!drop} className={styles.flyout}>
          <div className={styles.panel}>
            {divisions.map(([id,Icon,title,summary])=>
-             <Link key={id} href={"/services#"+id} onClick={close}>
+             <Link key={id} href={"/services/"+id} onClick={close}>
                <Icon size={40} strokeWidth={1.8} aria-hidden="true"/>
                <div>{title}<small>{summary}</small></div>
              </Link>
