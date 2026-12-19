@@ -46,7 +46,7 @@
 @media(prefers-reduced-motion:no-preference){
   .photo img,.grid svg,.apps svg,.home a svg {transition:transform .45s ease}
   .photo:hover img {transform:scale(1.035)}
-  .grid>div:hover svg,.apps>div>button:hover svg {transform:translateY(-3px)}
+  .dark .grid>div:hover svg,.apps>div>button:hover svg {transform:translateY(-3px)}
   .home a:hover svg {transform:translateX(5px)}
 }
 @media(max-width:1000px){
@@ -87,7 +87,9 @@
 .home :global(.more):hover,.line a:hover {background:#204c77;color:white}
 .tint .grid {gap:14px;background:transparent;overflow:visible;border:none}
 .tint .grid>div {border:1px solid var(--border);border-radius:7px}
-.tint .grid>div:hover {border-color:#ef9868;box-shadow:0 7px 20px #15314d0d}
+@media (hover:hover) and (pointer:fine) {
+  .tint .grid>div:hover {border-color:#ef9868;box-shadow:0 3px 12px #15314d12}
+}
 .block>p {max-width:830px}
 .apps>div>button[aria-pressed=true] {background:var(--ink);color:white}
 .apps button[aria-pressed=true] svg {color:var(--accent)}

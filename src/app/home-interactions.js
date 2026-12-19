@@ -7,7 +7,7 @@ import {useState} from "react";
 export function Reveal({children, className, delay=0, card=false}) {
   const reduced = useReducedMotion();
   return <motion.div className={className}
-    initial={false} whileHover={card&&!reduced?{y:-4,transition:{duration:0.19}}:undefined}
+    initial={false}
     whileInView={reduced ? undefined : {y:[card?26:16,0], opacity:[0.55,1]}}
     viewport={{once:true}}
     transition={{duration:0.5, delay, ease:"easeOut"}}>

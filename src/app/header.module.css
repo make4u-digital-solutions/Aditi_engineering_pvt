@@ -1,0 +1,67 @@
+.services .toggle {
+  display:flex;
+  align-items:center;
+  padding:12px 4px 12px 6px;
+  font:inherit;
+}
+.toggle b {display:none}
+.toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+.services:hover .toggle,.toggle[aria-expanded=true] {color:#bd490e}
+.flyout {
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%);
+  width:556px;
+  padding-top:12px;
+}
+.panel {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  padding:9px;
+  background:white;
+  border:1px solid #dee6ee;
+  border-radius:12px;
+  box-shadow:0 14px 32px #102e5024;
+  gap:6px;
+}
+.panel a {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:16px 12px;
+  border-radius:7px;
+  line-height:1.35;
+}
+.panel svg {
+  flex:none;
+  color:#bf490e;
+  background:#fff0e7;
+  border-radius:8px;
+  padding:8px;
+}
+.panel small {
+  display:block;
+  margin-top:5px;
+  color:#52657a;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.45;
+}
+.panel a:hover,.panel a:focus-visible {background:#f1f5fa;color:var(--ink)}
+.panel a:is(:hover,:focus-visible) svg {color:white;background:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+  .panel {animation:enter .18s ease-out}
+  .toggle svg,.panel a,.panel svg {transition:background-color .18s,color .18s,transform .18s}
+}
+@keyframes enter {from{opacity:0;transform:translateY(-5px)}}
+@media(max-width:850px){
+  .desktop {display:none}
+  .services .toggle {width:100%;justify-content:space-between;padding:14px 0}
+  .toggle b {display:block;font-weight:inherit}
+  .flyout {position:static;transform:none;width:100%;padding:0 0 8px}
+  .panel {grid-template-columns:1fr;padding:5px;gap:0;box-shadow:none;background:#f5f8fb}
+  .panel a {padding:12px 10px}
+  .panel a+a {border-top:1px solid #dae3ed}
+  .navigation {max-height:calc(100dvh - 72px);overflow-y:auto}
+}
