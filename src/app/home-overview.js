@@ -78,7 +78,7 @@ export default function HomeOverview(){
         <p>Our approach starts with the people running the plant. Their observations help us identify priorities and plan work around production schedules.</p>
         <Link className="more" href="/about">More about us <ArrowRight size={19}/></Link>
       </div>
-      <div className={s.photo}><Image fill unoptimized src="/boiler.png" alt="Plant personnel beside industrial equipment"/><small>Reference photograph · Thermax</small></div>
+      <div className={s.photo}><Image fill unoptimized src="/boiler.png" alt="Plant personnel beside industrial equipment"/><small>Reference photograph</small></div>
     </Reveal>
     <Applications icons={Object.fromEntries(industries.map(([Icon,name])=>[name,<Icon key={name} size={30} strokeWidth={1.5} aria-hidden="true"/>]))}/>
     <div className={s.dark}><div className={"wrap "+s.block}>

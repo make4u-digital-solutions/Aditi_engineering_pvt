@@ -1,0 +1,96 @@
+.page {--pad:clamp(42px,5vw,74px)}
+.page section {padding-block:var(--pad)}
+.page h1 {font-size:clamp(32px,4.6vw,66px)}
+.page h2 {font-size:clamp(28px,3vw,40px);margin:14px 0}
+.page h3 {margin:12px 0 8px;font-size:21px;letter-spacing:-.025em}
+.page p {margin:8px 0;line-height:1.62}
+.page button:focus-visible,.page a:focus-visible {outline:3px solid #ee671e;outline-offset:3px}
+.hero,.plan {background:var(--ink);color:white}
+.page .hero {
+  padding-block:clamp(68px,7vw,108px);
+  background:linear-gradient(90deg,#061c34f7,#09223dd9 33%,#102b4820 78%),url(/esp/unit.jpg) center 48%/cover;
+}
+.hero p,.plan p {max-width:510px;color:#edf5ff;font-size:18px}
+.actions,.controls,.controls button,.steps button,.thumb span,.plan li {display:flex;align-items:center;gap:10px}
+.actions {flex-wrap:wrap;margin-top:26px;gap:14px}
+.actions a {margin:0;font-size:15px}
+.actions a:last-child {border:1px solid #ffffffa8;padding:16px 20px;border-radius:4px;font-weight:bold}
+.actions a:last-child:hover {background:white;color:var(--ink)}
+.lead {max-width:930px}
+.benefits,.types,.services,.photos,.slide,.steps {display:grid;gap:24px}
+.benefits {grid-template-columns:repeat(3,1fr);margin-top:30px}
+.benefits>div {border-top:1px solid #d6e1ed;padding:23px 10px 0 0}
+.benefits svg,.plan svg {color:#ed6927;flex:none}
+.benefits p,.types p,.slide p,.services p {font-size:16px}
+.tint {background:#f3f6fa}
+.gallery {background:white;overflow:hidden;border:1px solid #d9e3ed;border-radius:10px;margin-top:26px}
+.steps {grid-template-columns:repeat(5,1fr);gap:0}
+.steps button {justify-content:center;font-weight:bold;padding:18px 0;border-bottom:1px solid #d9e3ed}
+.steps b {font-size:13px;color:#ae4716}
+.steps button[aria-pressed=true] {color:white;background:var(--ink);box-shadow:inset 0 -3px var(--accent)}
+.steps button[aria-pressed=true] b {color:var(--accent)}
+.steps button:focus-visible {outline-offset:-4px}
+.slide {grid-template-columns:1.1fr 1fr;align-items:center;padding:clamp(20px,3vw,40px);gap:4%}
+.slide h3 {font-size:clamp(23px,2vw,32px)}
+.slide strong {display:inline-block;margin-top:10px;font-size:14px;color:#a53e09}
+.diagram {background:#0c2947;border-radius:7px;display:block;width:100%}
+.controls {justify-content:space-between;padding:14px 3%;border-top:1px solid #d9e3ed;font-size:14px}
+.controls button {padding:12px 16px;border-radius:5px;font-weight:bold;background:#edf2f7}
+.controls button:last-child {color:white;background:var(--ink)}
+.controls button:hover {color:var(--ink);background:var(--accent)}
+.photos {grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.thumb {display:block;width:100%;padding:0;text-align:left;background:#f3f6fa;border-radius:7px;overflow:hidden}
+.thumb img {display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:cover}
+.photos>div:first-child .thumb img {object-position:center 70%}
+.thumb span {justify-content:space-between;padding:16px;font-size:15px;font-weight:bold}
+.thumb svg {flex:none}
+.thumb:hover {background:var(--ink);color:white}
+.photos dialog {padding:0;border:0;border-radius:8px;color:var(--ink);width:min(880px,92vw)}
+.photos dialog::backdrop {background:#041526d9}
+.photos dialog img {display:block;object-fit:contain;width:100%;height:auto;max-height:65dvh;background:#071c31}
+.photos dialog button {position:absolute;right:10px;top:10px;display:grid;padding:10px;background:white;border-radius:50%}
+.photos dialog h3,.photos dialog p {margin:14px 20px}
+.types {grid-template-columns:1fr 1fr;margin:24px 0}
+.types>div {background:white;border-radius:6px;padding:24px;border-left:4px solid var(--accent)}
+.types>div:last-child {border-color:var(--ink)}
+.types h3 {margin-top:0}
+.types strong {display:block;margin-top:16px}
+.services {grid-template-columns:4fr 6fr;gap:6%}
+.services summary {font-size:17px;line-height:1.4}
+.services details p {margin:0 0 18px}
+.plan ul {margin:0;padding:0}
+.plan li {padding:14px 0;line-height:1.45;border-bottom:1px solid #ffffff38}
+@media(prefers-reduced-motion:no-preference){
+  .slide,.photos dialog[open] {animation:show .32s ease-out}
+  .thumb,.controls button,.steps button {transition:background-color .2s,color .2s}
+}
+@keyframes show {from{opacity:.4;transform:translateY(5px)}}
+@media(max-width:980px){
+  .photos {grid-template-columns:repeat(2,1fr)}
+  .slide,.services {grid-template-columns:100%;gap:24px}
+  .diagram {max-width:560px;margin:auto}
+  .benefits {gap:14px}
+}
+@media(max-width:740px){
+  .page .hero {background:linear-gradient(90deg,#061c34ed,#061c3490),url(/esp/unit.jpg) 48% center/cover;padding-block:48px}
+  .page p {font-size:16px}
+  .types,.benefits {grid-template-columns:100%;gap:14px}
+  .benefits>div {padding:18px 0 0;display:grid;grid-template-columns:30px 1fr;gap:0 14px;align-items:center}
+  .benefits h3 {margin:0;font-size:19px}
+  .benefits p {grid-column:2}
+  .steps button {font-size:clamp(10px,2.65vw,13px);gap:5px;flex-direction:column;padding:12px 0}
+  .slide {padding:14px;gap:18px}
+  .controls button {gap:4px;font-size:13px;padding:12px 8px}
+  .photos {gap:10px}
+  .thumb {height:100%;display:flex;flex-direction:column}
+  .thumb span {font-size:14px;padding:12px;gap:4px;width:100%}
+  .thumb img {aspect-ratio:1}
+  .thumb svg {width:14px}
+  .actions {gap:10px}
+  .actions a,.actions a:last-child {padding:14px 11px;font-size:14px}
+}
+@media(max-width:380px){
+  .page h1 {font-size:29px}
+  .thumb span {padding:9px;font-size:12px}
+  .steps button {font-size:9px}
+}

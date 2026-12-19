@@ -107,6 +107,7 @@
 .offices a {display:block;background:var(--accent);color:var(--ink);margin-top:12px;padding:9px 14px}
 .social {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .social strong {margin-right:10px}
+.social span {padding:10px 14px;border:1px solid #ffffff55;border-radius:5px;font-size:14px}
 .directory a:hover,.links>div:last-child a:hover {background:white;color:var(--ink)}
 .contact :is(input,select,textarea):focus {outline:2px solid #276493;outline-offset:2px}
 .home a:focus-visible,.home button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
