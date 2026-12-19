@@ -41,6 +41,33 @@ section{scroll-margin-top:90px}
 .reverse img{grid-area:1/1}
 h2{font-size:clamp(32px,3vw,44px)}
 footer{background:var(--ink);color:white;font-size:14px}
+footer .copyright{padding-right:64px}
+.whatsapp{
+  position:fixed;z-index:4;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  right:calc(20px + env(safe-area-inset-right));
+  display:grid;place-items:center;width:58px;height:58px;
+  border-radius:50%;background:#16b95a;color:white;
+  box-shadow:0 4px 16px #06274440;border:2px solid white;
+}
+.whatsapp:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(hover:hover){.whatsapp:hover{background:#098744}}
+@media(prefers-reduced-motion:no-preference){
+  .whatsapp{transition:transform .2s,background .2s}
+  .whatsapp:hover{transform:translateY(-3px)}
+}
+@media(max-width:600px){
+  .whatsapp{width:66px;height:66px;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+  .whatsapp svg{width:42px;height:42px}
+  footer .copyright{text-align:center;padding-right:74px;padding-bottom:env(safe-area-inset-bottom);height:calc(96px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px) and (prefers-reduced-motion:no-preference){
+  .whatsapp{animation:whatsapp-float 3s ease-in-out infinite}
+  .whatsapp:is(:hover,:focus-visible,:active){animation-play-state:paused}
+}
+@keyframes whatsapp-float{
+  50%{translate:0 -5px}
+}
 article.wrap,.intro{padding:72px 0;max-width:850px}
 .intro{max-width:1190px;border-bottom:1px solid #dbe4ed;padding-bottom:30px}
 .intro a{display:inline-block;font-weight:bold;line-height:2}
