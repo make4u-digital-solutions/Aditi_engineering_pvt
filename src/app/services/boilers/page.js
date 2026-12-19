@@ -35,27 +35,27 @@ export default function BoilersPage() {
           Please confirm your project scope with Aditi Engineering.
         </p>
 
-        <details open>
+        <details name="boiler-topics" open>
           <summary>Steam generation and heat recovery</summary>
           <p>A feedwater system supplies water to the boiler. Heat passes through tubes to generate steam. In drum boilers, a drum separates steam from water. A superheater can raise the steam temperature further. Steam heats industrial processes or drives a turbine connected to a generator. An economiser uses exhaust heat to warm incoming water.</p>
         </details>
 
-        <details>
+        <details name="boiler-topics">
           <summary>Boiler types and fuel options</summary>
           <p>Large boilers and fired heaters can use solid, liquid or gaseous fuels. Solid fuel systems include atmospheric fluidised bed (AFBC), internally recirculating circulating fluidised bed (IR-CFBC) and grate boilers for biomass and agricultural waste. Other designs recover heat from engines, turbines or industrial processes.</p>
         </details>
 
-        <details>
+        <details name="boiler-topics">
           <summary>Custom designs and modular systems</summary>
           <p>Design choices depend on steam demand, fuel, emissions requirements and available space. Factory-tested units mounted on a common frame reduce on-site assembly. Hybrid systems accommodate fuel changes. Applications include steel, refineries, petrochemicals, power, cement, sugar, distilleries, fertilisers, paper, chemicals, non-ferrous metals and textiles.</p>
         </details>
 
-        <details>
+        <details name="boiler-topics">
           <summary>Plant improvement and maintenance</summary>
           <p>Plant services can include equipment upgrades, feasibility studies, energy audits, construction management, turnkey projects, operations, maintenance, spare parts and digital services across equipment brands. Inspections, integrity testing and remaining-life studies help teams prioritise repairs based on equipment condition and reliability.</p>
         </details>
 
-        <details>
+        <details name="boiler-topics">
           <summary>Manufacturer example (demo)</summary>
           <p>An example equipment supplier reports 2,700+ installations in 65+ countries, four manufacturing facilities and experience with 140+ fuels. These figures illustrate a supplier profile and do not describe Aditi Engineering.</p>
         </details>

@@ -96,6 +96,7 @@
 }
 
 .options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;margin:26px 0 18px}
+.stack {display:flex;flex-direction:column;gap:14px}
 .options details {border:1px solid #d7e2eb;border-radius:8px;background:#f8fafc}
 .options details[open] {background:white;border-color:#d6672e}
 .options summary {display:grid;grid-template-columns:26px 1fr 20px;align-items:start;gap:14px;padding:22px;line-height:1.35;font-size:18px}
@@ -109,6 +110,7 @@
 .catalogue .actions a:last-child:hover {background:#eef4fa}
 @media(max-width:850px){
   .options {grid-template-columns:100%}
+  .stack {display:contents}
   .options summary {padding:16px 12px;gap:9px;font-size:16px}
   .options details>div {padding:15px}
 }

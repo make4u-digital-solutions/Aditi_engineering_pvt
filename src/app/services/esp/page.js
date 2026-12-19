@@ -146,18 +146,22 @@ export default function EspPage(){
       <h2>ESP services</h2>
       <p className={s.lead}>Choose the situation closest to yours. Open a service to see the proposed work and what to request in your quotation.</p>
       <div className={s.options}>
-        {services.map(([Icon,title,need,scope,result])=>
-          <details key={title}>
-            <summary>
-              <Icon size={25} aria-hidden="true"/>
-              <span>{title}<small>{need}</small></span>
-              <Plus size={20} aria-hidden="true"/>
-            </summary>
-            <div>
-              <strong>What the work covers</strong><p>{scope}</p>
-              <strong>What to request</strong><p>{result}</p>
-            </div>
-          </details>
+        {[0,1].map(column=>
+          <div className={s.stack} key={column}>
+            {services.map(([Icon,title,need,scope,result],index)=>index%2===column && (
+              <details key={title} name="esp-services" style={{order:index}}>
+                <summary>
+                  <Icon size={25} aria-hidden="true"/>
+                  <span>{title}<small>{need}</small></span>
+                  <Plus size={20} aria-hidden="true"/>
+                </summary>
+                <div>
+                  <strong>What the work covers</strong><p>{scope}</p>
+                  <strong>What to request</strong><p>{result}</p>
+                </div>
+              </details>
+            ))}
+          </div>
         )}
       </div>
       <p>These are example service scopes. Confirm availability, deliverables and contract terms with Aditi Engineering.</p>
