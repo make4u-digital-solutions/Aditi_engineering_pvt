@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {Wind, Layers, Factory, ArrowDown, Check} from "lucide-react";
+import {Wind, Layers, Factory, ArrowDown, Check, Activity, Boxes, CalendarCheck, ClipboardList, Gauge, Headset, Wrench, Plus} from "lucide-react";
 import Gallery, {Photo} from "./gallery";
 import s from "./esp.module.css";
 
@@ -31,11 +31,38 @@ const photos = [
 ];
 
 const services = [
-  ["New installation and airflow design","Start with the source of dust, the amount of exhaust and the required outlet concentration. An airflow study can show where gas may bypass collection areas or move too quickly."],
-  ["Health checks and troubleshooting","For an existing unit, compare outlet dust readings with plant load, electrical readings and maintenance history. This helps narrow down possible causes before an inspection."],
-  ["Performance reviews and upgrades","A change in fuel, production rate or emissions target can change what the ESP needs to do. Review current performance before deciding whether to repair or expand the unit."],
-  ["Repairs, overhauls and spare parts","Identify worn plates, emitting electrodes, hammers or insulators. Match replacement parts to equipment drawings and plan the work around the next shutdown."],
-  ["Remote support and annual contracts","Operating logs can support remote reviews. For an annual maintenance or service contract, agree on inspection frequency, response times, spare parts and reporting."]
+  [Wind, "Installation planning and airflow design",
+    "For a new ESP or a change in plant capacity.",
+    "Review exhaust volume, temperature, dust loading, site layout and duct connections. Where needed, computer simulations show how evenly gas moves through the chamber.",
+    "A proposed layout, airflow recommendations and a list of measurements needed before final sizing."],
+  [Activity, "Health checks and troubleshooting",
+    "For rising dust readings, frequent trips or uneven ash collection.",
+    "Compare operating logs with electrical readings, hopper conditions and maintenance history. Identify which components need an on-site inspection.",
+    "A prioritised list of likely causes and checks to confirm them."],
+  [Gauge, "Performance audits and upgrades",
+    "For a plant reviewing energy use or working towards a new emissions target.",
+    "Compare outlet dust levels and power consumption across production loads. Assess whether repairs, airflow changes or additional collection capacity could address the gap.",
+    "A comparison of improvement options and their likely impact on plant operations."],
+  [Boxes, "Spare parts management",
+    "For teams preparing for a shutdown or replacing worn parts.",
+    "Match collecting plates, emitting electrodes, rapping hammers and insulators to equipment drawings and part numbers.",
+    "A parts list with quantities, compatibility checks and suggested stock priorities."],
+  [Wrench, "Repairs and overhauls",
+    "For damaged internal parts or a planned major shutdown.",
+    "Define which assemblies need repair or replacement, including plate supports, electrode frames and dust removal mechanisms. Coordinate the work with the shutdown window.",
+    "A repair scope with parts, schedule and checks to complete before handover."],
+  [Headset, "Remote technical support",
+    "For an initial assessment before arranging a site visit.",
+    "Review alarm records, operating trends and equipment photographs with the plant team. Identify missing information and issues that require an on-site specialist.",
+    "A summary of findings and recommended next steps."],
+  [CalendarCheck, "Annual maintenance contract (AMC)",
+    "For plants that need scheduled preventive maintenance.",
+    "Agree on periodic inspections, routine maintenance tasks and shutdown support. Specify whether labour, replacement parts and breakdown visits are included.",
+    "A maintenance calendar, task checklist and record of completed work."],
+  [ClipboardList, "Annual service contract (ASC)",
+    "For plants with an in-house team that needs regular specialist advice.",
+    "Plan technical visits, review equipment performance and agree on support hours and response times. Define which repairs, if any, are covered.",
+    "A service schedule, visit reports and a list of actions for the plant team."]
 ];
 
 function Diagram({stage}){
@@ -76,6 +103,7 @@ export default function EspPage(){
         <h1>Electrostatic<br/>Precipitator (ESP)</h1>
         <p>An ESP uses electricity to pull fine dust and ash out of industrial exhaust before the gas reaches the chimney.</p>
         <div className={s.actions}><a className="cta" href="#working">See how it works <ArrowDown size={18}/></a>
+        <a href="#esp-services">ESP services</a>
         <a href="#planning">Plan an installation</a></div>
       </div>
     </section>
@@ -113,11 +141,30 @@ export default function EspPage(){
       </div>
       <p><b>What are the limits?</b> An ESP targets particles and droplets. Gaseous pollutants such as sulphur dioxide may need separate treatment. Collection performance depends on gas flow, temperature and how readily the dust conducts electricity.</p>
     </div></section>
-    <section className={"wrap "+s.services}>
-      <div><div className="label">ESP services</div><h2>From a new installation to an existing plant</h2>
-      <p>Use these examples to describe the support you need. Confirm the exact scope with Aditi Engineering.</p>
-      <Link href="/services/boilers" className="more">Explore industrial boilers →</Link></div>
-      <div>{services.map(([title,text],i)=><details key={title} open={i===0}><summary>{title}</summary><p>{text}</p></details>)}</div>
+    <section className={"wrap "+s.catalogue} id="esp-services">
+      <div className="label">Engineering and maintenance</div>
+      <h2>ESP services</h2>
+      <p className={s.lead}>Choose the situation closest to yours. Open a service to see the proposed work and what to request in your quotation.</p>
+      <div className={s.options}>
+        {services.map(([Icon,title,need,scope,result])=>
+          <details key={title}>
+            <summary>
+              <Icon size={25} aria-hidden="true"/>
+              <span>{title}<small>{need}</small></span>
+              <Plus size={20} aria-hidden="true"/>
+            </summary>
+            <div>
+              <strong>What the work covers</strong><p>{scope}</p>
+              <strong>What to request</strong><p>{result}</p>
+            </div>
+          </details>
+        )}
+      </div>
+      <p>These are example service scopes. Confirm availability, deliverables and contract terms with Aditi Engineering.</p>
+      <div className={s.actions}>
+        <Link className="cta" href="/contact?service=esp">Enquire about ESP services →</Link>
+        <Link href="/services/boilers">Explore industrial boilers</Link>
+      </div>
     </section>
     <section id="planning" className={s.plan}><div className={"wrap "+s.services}>
       <div><div className="label">Project checklist</div><h2>Planning an ESP installation?</h2>

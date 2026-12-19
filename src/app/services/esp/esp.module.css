@@ -14,8 +14,8 @@
 .actions,.controls,.controls button,.steps button,.thumb span,.plan li {display:flex;align-items:center;gap:10px}
 .actions {flex-wrap:wrap;margin-top:26px;gap:14px}
 .actions a {margin:0;font-size:15px}
-.actions a:last-child {border:1px solid #ffffffa8;padding:16px 20px;border-radius:4px;font-weight:bold}
-.actions a:last-child:hover {background:white;color:var(--ink)}
+.actions a:not(:global(.cta)) {border:1px solid #ffffffa8;padding:16px 20px;border-radius:4px;font-weight:bold}
+.actions a:not(:global(.cta)):hover {background:white;color:var(--ink)}
 .lead {max-width:930px}
 .benefits,.types,.services,.photos,.slide,.steps {display:grid;gap:24px}
 .benefits {grid-template-columns:repeat(3,1fr);margin-top:30px}
@@ -87,10 +87,34 @@
   .thumb img {aspect-ratio:1}
   .thumb svg {width:14px}
   .actions {gap:10px}
-  .actions a,.actions a:last-child {padding:14px 11px;font-size:14px}
+  .actions a,.actions a:not(:global(.cta)) {padding:14px 11px;font-size:14px}
 }
 @media(max-width:380px){
   .page h1 {font-size:29px}
   .thumb span {padding:9px;font-size:12px}
   .steps button {font-size:9px}
+}
+
+.options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;margin:26px 0 18px}
+.options details {border:1px solid #d7e2eb;border-radius:8px;background:#f8fafc}
+.options details[open] {background:white;border-color:#d6672e}
+.options summary {display:grid;grid-template-columns:26px 1fr 20px;align-items:start;gap:14px;padding:22px;line-height:1.35;font-size:18px}
+.options summary::before,.options summary::-webkit-details-marker {display:none}
+.options summary svg:first-child {color:#be4b11}
+.options summary small {display:block;margin-top:6px;font-weight:400;font-size:15px;line-height:1.5}
+.options details[open] summary svg:last-child {transform:rotate(45deg)}
+.options details>div {padding:18px 22px 12px;border-top:1px solid #e1e8ef}
+.options details p {font-size:16px;margin:4px 0 14px}
+.catalogue .actions a:last-child {color:var(--ink);border-color:#b2c2d1}
+.catalogue .actions a:last-child:hover {background:#eef4fa}
+@media(max-width:850px){
+  .options {grid-template-columns:100%}
+  .options summary {padding:16px 12px;gap:9px;font-size:16px}
+  .options details>div {padding:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .options summary svg:last-child {transition:transform .2s}
+}
+@media(hover:hover){
+  .options details:hover {border-color:#db713c}
 }
